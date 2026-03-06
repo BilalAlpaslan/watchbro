@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/base64"
 	"fmt"
 	"image"
 	"image/png"
@@ -32,4 +34,21 @@ func takeScreenshot() {
 	}
 
 	fmt.Println("Ekran görüntüsü başarıyla kaydedildi.")
+}
+
+func takeScreenshotBase64() (string, error) {
+	bounds := image.Rect(-500, -100, 2000, 1200)
+
+	img, err := screenshot.CaptureRect(bounds)
+	if err != nil {
+		return "", err
+	}
+
+	var buf bytes.Buffer
+	err = png.Encode(&buf, img)
+	if err != nil {
+		return "", err
+	}
+
+	return base64.StdEncoding.EncodeToString(buf.Bytes()), nil
 }
